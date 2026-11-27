@@ -1,0 +1,25 @@
+# Dependências (são reinstaladas com "npm install"; não vão para o Git)
+node_modules/
+
+# Arquivos gerados pelo build
+dist/
+build/
+
+# Segredos: a chave de API fica aqui e NUNCA vai para o GitHub
+.env
+.env.*
+!.env.example
+
+# Logs
+*.log
+npm-debug.log*
+
+# Arquivos do sistema e do editor
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/*
+!.vscode/extensions.json
+
+# Plataforma de hospedagem
+.vercel

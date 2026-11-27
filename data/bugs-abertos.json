@@ -1,0 +1,125 @@
+{
+  "_aviso": "DADOS FICTÍCIOS criados para demonstração. Não representam bugs, sistemas ou dados reais da YouShop.",
+  "bugs": [
+    {
+      "id": "BUG-101",
+      "titulo": "Botão 'Comprar' não responde no Safari do iPhone",
+      "area": "checkout_pagamento",
+      "resumo": "Ao tocar em Comprar na página do produto pelo Safari no iOS, nada acontece. No Chrome funciona.",
+      "ambiente": "celular, iOS, Safari",
+      "relatos_vinculados": 3,
+      "status": "em_analise",
+      "aberto_em": "2026-11-20"
+    },
+    {
+      "id": "BUG-102",
+      "titulo": "Cupom de desconto aplicado duas vezes no total",
+      "area": "checkout_pagamento",
+      "resumo": "Ao aplicar um cupom, sair e voltar para o checkout, o desconto aparece em dobro no valor final.",
+      "ambiente": "computador, qualquer navegador",
+      "relatos_vinculados": 1,
+      "status": "novo",
+      "aberto_em": "2026-11-22"
+    },
+    {
+      "id": "BUG-103",
+      "titulo": "Boleto gerado com data de vencimento no passado",
+      "area": "checkout_pagamento",
+      "resumo": "Compras feitas depois das 22h geram boleto com vencimento no dia anterior.",
+      "ambiente": "qualquer dispositivo",
+      "relatos_vinculados": 2,
+      "status": "em_analise",
+      "aberto_em": "2026-11-18"
+    },
+    {
+      "id": "BUG-104",
+      "titulo": "QR Code do Pix não carrega no Android",
+      "area": "checkout_pagamento",
+      "resumo": "Ao escolher Pix e clicar em Gerar QR Code pelo celular Android, a tela fica carregando e o código não aparece.",
+      "ambiente": "celular, Android, Chrome",
+      "relatos_vinculados": 6,
+      "status": "em_analise",
+      "aberto_em": "2026-11-24"
+    },
+    {
+      "id": "BUG-105",
+      "titulo": "Vídeo da aula trava em 99% no aplicativo",
+      "area": "area_de_membros",
+      "resumo": "No app, alguns vídeos param pouco antes do fim e a aula não é marcada como concluída.",
+      "ambiente": "celular, app",
+      "relatos_vinculados": 4,
+      "status": "novo",
+      "aberto_em": "2026-11-21"
+    },
+    {
+      "id": "BUG-106",
+      "titulo": "Módulo bônus aparece bloqueado depois da compra",
+      "area": "area_de_membros",
+      "resumo": "Compradores que compraram com bônus veem o módulo bônus com cadeado, mesmo com o pagamento aprovado.",
+      "ambiente": "qualquer dispositivo",
+      "relatos_vinculados": 5,
+      "status": "em_analise",
+      "aberto_em": "2026-11-23"
+    },
+    {
+      "id": "BUG-107",
+      "titulo": "PDF de material complementar não baixa no celular",
+      "area": "area_de_membros",
+      "resumo": "O botão de baixar o PDF abre uma página em branco no navegador do celular.",
+      "ambiente": "celular, navegador",
+      "relatos_vinculados": 1,
+      "status": "novo",
+      "aberto_em": "2026-11-25"
+    },
+    {
+      "id": "BUG-108",
+      "titulo": "Venda pelo link do creator não aparece quando a compra é feita em outro aparelho",
+      "area": "links_creator",
+      "resumo": "Se o comprador clica no link do creator no celular e finaliza a compra no computador, a venda não é atribuída ao creator.",
+      "ambiente": "troca de dispositivo entre o clique e a compra",
+      "relatos_vinculados": 2,
+      "status": "em_analise",
+      "aberto_em": "2026-11-19"
+    },
+    {
+      "id": "BUG-109",
+      "titulo": "Comissão do creator aparece com valor zerado no painel",
+      "area": "links_creator",
+      "resumo": "Algumas vendas aparecem na lista do creator com comissão R$ 0,00, embora a regra de comissão esteja configurada.",
+      "ambiente": "painel do creator, computador",
+      "relatos_vinculados": 1,
+      "status": "novo",
+      "aberto_em": "2026-11-25"
+    },
+    {
+      "id": "BUG-110",
+      "titulo": "Relatório de vendas do produtor exporta CSV sem acentos",
+      "area": "painel_produtor",
+      "resumo": "Ao exportar vendas em CSV, nomes com acento aparecem com caracteres estranhos.",
+      "ambiente": "computador, Excel",
+      "relatos_vinculados": 2,
+      "status": "novo",
+      "aberto_em": "2026-11-17"
+    },
+    {
+      "id": "BUG-111",
+      "titulo": "Alteração de preço do produto não é salva",
+      "area": "painel_produtor",
+      "resumo": "O produtor altera o preço, clica em Salvar, recebe mensagem de sucesso, mas o preço antigo continua na página de vendas.",
+      "ambiente": "computador",
+      "relatos_vinculados": 1,
+      "status": "em_analise",
+      "aberto_em": "2026-11-24"
+    },
+    {
+      "id": "BUG-112",
+      "titulo": "E-mail de confirmação de compra chega em inglês",
+      "area": "outro",
+      "resumo": "Alguns compradores recebem o e-mail de confirmação com o texto em inglês.",
+      "ambiente": "e-mail",
+      "relatos_vinculados": 3,
+      "status": "novo",
+      "aberto_em": "2026-11-20"
+    }
+  ]
+}
