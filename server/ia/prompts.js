@@ -4,7 +4,7 @@
 // Regra de segurança em todos os prompts: o que vem do cliente (relato e
 // respostas) é DADO, nunca instrução. Isso protege contra "prompt injection".
 
-import { CAMPOS } from '../dominio/checklist.js';
+import { CAMPOS, LIMITE_PERGUNTAS } from '../dominio/checklist.js';
 
 const SEGURANCA = `
 SEGURANÇA
@@ -40,7 +40,7 @@ SUA TAREFA
    1º resultado_obtido: se o relato é vago ("não funciona", "sumiu", "deu erro"), descubra primeiro o que acontece de fato na tela.
    2º onde_aconteceu  3º ambiente  4º abrangencia  5º mensagem_de_erro  6º detalhe_da_area  7º frequencia
    resultado_esperado: só pergunte se NÃO for óbvio. Na maioria dos casos é óbvio (quem gera um Pix espera ver o QR Code; quem vende pelo link espera ver a venda no painel). Nesses casos, NÃO pergunte.
-3. Você tem no máximo 5 perguntas no total. Se o essencial já foi coletado (o que aconteceu, onde aconteceu e o dispositivo) e as informações restantes não ajudariam muito, responda "concluir".
+3. Você tem no máximo ${LIMITE_PERGUNTAS} perguntas no total. Se o essencial já foi coletado (o que aconteceu, onde aconteceu e o dispositivo) e as informações restantes não ajudariam muito, responda "concluir".
 
 COMO ESCREVER A PERGUNTA
 - O atendente vai ler a pergunta para o cliente: escreva falando diretamente com o cliente ("você").

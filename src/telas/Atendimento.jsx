@@ -130,7 +130,7 @@ export function Atendimento({ aoVerFila }) {
         <p className="nota">{relatorio.titulo}</p>
         <div className="acoes">
           <button type="button" onClick={recomecar}><RotateCcw size={16} aria-hidden="true" /> Novo atendimento</button>
-          <button type="button" className="botao-principal" onClick={aoVerFila}>Ver na fila do QA</button>
+          <button type="button" className="botao-principal" onClick={() => aoVerFila(relatorio.id)}>Ver na fila do QA</button>
         </div>
       </div>
     );

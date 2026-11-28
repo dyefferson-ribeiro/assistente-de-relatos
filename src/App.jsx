@@ -3,9 +3,17 @@ import { useState } from 'react';
 import { Headset, ListChecks } from 'lucide-react';
 import { NOME_PRODUTO } from './marca.js';
 import { Atendimento } from './telas/Atendimento.jsx';
+import { FilaQA } from './telas/FilaQA.jsx';
 
 export default function App() {
   const [tela, setTela] = useState('atendimento');
+  // Relatório recém-enviado, para abrir já selecionado na fila.
+  const [destaqueId, setDestaqueId] = useState(null);
+
+  function irParaFila(id = null) {
+    setDestaqueId(id);
+    setTela('fila');
+  }
 
   return (
     <div className="app">
@@ -25,7 +33,7 @@ export default function App() {
           <button
             type="button"
             className={tela === 'fila' ? 'aba aba-ativa' : 'aba'}
-            onClick={() => setTela('fila')}
+            onClick={() => irParaFila()}
           >
             <ListChecks size={16} aria-hidden="true" /> Fila do QA
           </button>
@@ -35,13 +43,8 @@ export default function App() {
       <p className="faixa-demo">Demonstração com dados fictícios. Não representa sistemas ou dados reais da YouShop.</p>
 
       <main>
-        {tela === 'atendimento' && <Atendimento aoVerFila={() => setTela('fila')} />}
-        {tela === 'fila' && (
-          <div className="cartao">
-            <h2>Fila do QA</h2>
-            <p className="nota">Em construção (Etapa 5).</p>
-          </div>
-        )}
+        {tela === 'atendimento' && <Atendimento aoVerFila={irParaFila} />}
+        {tela === 'fila' && <FilaQA destaqueId={destaqueId} />}
       </main>
     </div>
   );

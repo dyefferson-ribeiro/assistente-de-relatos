@@ -63,7 +63,7 @@ Legenda: ⬜ não iniciada · 🟨 em andamento · ✅ concluída · 👀 aguard
 | 2 | Design: 1 a 3 protótipos de interface para validar | ✅ opção A escolhida (ver `docs/DESIGN.md`) | — |
 | 3 | Backend: endpoint + camada de IA (provedor real + modo demo) | ✅ 3a (modo demo, rotas, testes) e 3b (Gemini, prompts, disjuntor de limite) | 👀 Revisar o código |
 | 4 | Frontend: tela da entrevista | ✅ tela do atendente funcionando com o Gemini real | 👀 Revisar o código e testar no navegador |
-| 5 | Frontend: relatório, duplicados, fila do QA | ⬜ | Revisar o código |
+| 5 | Frontend: relatório, duplicados, fila do QA | ✅ fila com exemplos fictícios, agrupamento por bug e decisões do QA | 👀 Revisar o código e testar no navegador |
 | 6 | Publicação online (link para a banca) | ⬜ | Testar o link |
 | 7 | Avaliação da IA com 10 relatos vagos de teste | ⬜ | Ler os resultados |
 | 8 | Slides, pitch e ensaio | ⬜ | Aprovar |
@@ -129,11 +129,14 @@ Regra de corte: se atrasar, o que sai primeiro é a fila agrupada por bug; depoi
 
 - **2026-11-27:** Etapa 4 feita: front-end React 19 + Vite 6 (o Vite 8 exige Node 22.12+, e a máquina tem a 22.11). Tela do atendente com escolha do perfil, conversa "Pergunte ao cliente", respostas rápidas, "Cliente não sabe", checklist ao vivo, resumo com o aviso de duplicado ("este seria o 7º relato") e envio ao QA (`localStorage`). Testada no navegador com o Gemini real: entrevista do Pix completa, BUG-104 encontrado e sem erros no console. Layout para celular verificado. A aba "Fila do QA" ainda é um marcador (Etapa 5).
 
+- **2026-11-27:** Etapa 5 feita (adiantada): fila do QA com 7 relatos fictícios pré-carregados (`src/dados/exemplos.js`, datas relativas a "agora"), regras de agrupar e ordenar em `src/fila.js` (6 testes novos, 19 no total), tela `telas/FilaQA.jsx` e `componentes/DetalheRelatorio.jsx`. O QA confirma ou rejeita o duplicado ("Confirmar" / "É diferente" / "Desfazer"), marca "Consegui reproduzir?" e vê a entrevista original. Duplicados confirmados viram um grupo ("BUG-104 · 6 relatos · 3 hoje"). Botão "Recomeçar demonstração" para a banca. Testada no navegador: confirmação, reprodução, entrevista, decisões salvas após recarregar, layout de celular e nenhum erro no console. Chave do `localStorage` mudou para `relatos-qa-v2`.
+  - **Regra da contagem:** total do grupo = relatos vinculados antes (de `data/bugs-abertos.json`, que já incluem os exemplos) + relatos novos confirmados. **Limitação conhecida:** a base de bugs do servidor é fixa, então o aviso do atendente diz "7º relato" mesmo se já houver outro relato novo confirmado. Num sistema real, a contagem viria do banco de dados.
+
 ## 9. Próximo passo
 
-1. **Candidato revisa** o código das Etapas 3 e 4 e testa a tela no próprio navegador.
-2. **Etapa 5 (28/11):** a fila do QA, com relatórios fictícios pré-carregados, agrupamento por bug e "consegui reproduzir?".
-3. **Etapa 6 (28/11, manhã):** publicação antecipada na Vercel.
+1. **Candidato revisa** o código das Etapas 3, 4 e 5 e testa as duas telas no próprio navegador (incluindo uma entrevista enviada e depois confirmada na fila).
+2. **Etapa 6 (28/11, manhã):** publicação na Vercel. Precisa: conta no GitHub, `api/index.js` exportando o app Express e as variáveis do Gemini configuradas na Vercel. Confirmar com o candidato antes de publicar.
+3. **Etapa 7:** avaliação da IA com 10 relatos vagos (cuidado com o limite de 15 chamadas por minuto).
 
 **Como rodar o protótipo inteiro (front e back):**
 ```
@@ -142,7 +145,7 @@ npm run dev
 ```
 Depois, abrir http://localhost:5173 no navegador.
 
-**Estrutura do front-end (`src/`):** `main.jsx` (ponto de entrada) → `App.jsx` (cabeçalho e abas) → `telas/Atendimento.jsx` (a lógica da tela, com as 4 fases) → `componentes/` (`Conversa`, `Checklist`, `Resumo`). Também: `api.js` (chamadas ao backend), `armazenamento.js` (`localStorage`), `rotulos.js` (textos da tela), `marca.js` (nome do produto) e `estilos.css`.
+**Estrutura do front-end (`src/`):** `main.jsx` (ponto de entrada) → `App.jsx` (cabeçalho e abas) → `telas/Atendimento.jsx` (a lógica da tela, com as 4 fases) e `telas/FilaQA.jsx` (a fila do QA) → `componentes/` (`Conversa`, `Checklist`, `Resumo`, `DetalheRelatorio`). Também: `fila.js` (regras de agrupar e ordenar, testadas), `dados/exemplos.js` (relatos fictícios iniciais), `api.js` (chamadas ao backend), `armazenamento.js` (`localStorage`), `rotulos.js` (textos da tela), `marca.js` (nome do produto) e `estilos.css`.
 
 **Atenção ao limite de 15 chamadas por minuto:** não rodar `npm run cenarios` várias vezes seguidas. Na demo para a banca, cada entrevista faz de 6 a 8 chamadas, então cabem cerca de 2 entrevistas por minuto.
 
