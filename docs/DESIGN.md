@@ -3,6 +3,13 @@
 > **Status:** ✅ aprovado pelo candidato em 2026-11-26
 > Os protótipos foram apresentados na conversa como imagens interativas. Este arquivo registra a decisão para que qualquer sessão futura saiba o que construir.
 
+## Atualização de 2026-11-27: reposicionamento para o atendente
+
+As telas abaixo continuam valendo, com estes ajustes (aprovados pelo candidato):
+- **Tela 1:** o usuário é o **atendente**. No topo, ele escolhe "Quem está com o problema?" (Comprador, Produtor, Creator). Os balões indicam quem fala: "O que o cliente disse", **"Pergunte ao cliente"** e "Resposta do cliente". O botão "Não sei" vira **"Cliente não sabe"**, e o campo de texto diz "Anote a resposta do cliente".
+- **Fim da entrevista:** se houver duplicado, aparece o aviso "Parece o BUG-104: este seria o Nº relato".
+- **Tela 2:** relatos confirmados como duplicados são **agrupados** sob o bug, com a contagem ("7 relatos · 4 hoje") e o botão "Ver os 7 relatos".
+
 ## Opções avaliadas para a tela de quem relata
 
 | Opção | Descrição | Decisão |

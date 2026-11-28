@@ -8,6 +8,23 @@ Este documento define **o que** vamos construir antes de escrever código: quem 
 
 ---
 
+## 0. Reposicionamento (decidido em 2026-11-27)
+
+**Antes:** "uma IA que ajuda a relatar bugs para o QA". O risco era parecer genérico.
+
+**Agora:** a informação de um bug **se perde no caminho** entre o cliente, o atendente e o QA, como num telefone sem fio. A solução coloca a IA **no primeiro elo**: ela guia o **atendente** sobre o que perguntar **enquanto o cliente ainda está na linha**. Num lançamento, quando muitos clientes reclamam do mesmo problema, a detecção de duplicados transforma dezenas de tickets vagos em **um incidente com N relatos**, um sinal precoce para o time de desenvolvimento.
+
+- **[FATO]** O PDF descreve três times de atendimento (comprador, produtor, creator), picos de demanda em lançamentos, relatos vagos chegando ao QA e incidentes investigados sob pressão pelo desenvolvimento.
+- **[HIPÓTESE]** A informação se perde nas passagens entre essas áreas. Precisa de validação (conversas reais até 29/11).
+
+**Ajustes no produto:**
+1. O **atendente** é o usuário principal. Ele escolhe quem está com o problema (comprador, produtor ou creator), e a tela mostra "Pergunte ao cliente:". O botão "não sei" vira "Cliente não sabe".
+2. A IA **adapta o vocabulário** ao perfil do cliente.
+3. A fila do QA **agrupa relatos** do mesmo bug ("7 relatos · 4 hoje"). Se faltar tempo, é o primeiro item a sair.
+4. O aviso de duplicado aparece **no fim** da entrevista, não durante.
+
+O campo do relatório `perfil_de_quem_relatou` passa a se chamar **`perfil_do_cliente`**.
+
 ## 1. Problema e usuários
 
 **[FATO]** O edital diz que o time de QA "precisa reproduzir falhas que muitas vezes são relatadas de forma vaga".
@@ -81,7 +98,7 @@ O relatório é um objeto JSON com formato fixo. O código **valida** o formato 
   "relato_original": "o pix não funciona no celular",
   "titulo": "QR Code do Pix não aparece no checkout pelo celular",
   "area": "checkout_pagamento",
-  "perfil_de_quem_relatou": "atendente",
+  "perfil_do_cliente": "comprador",
   "passos_para_reproduzir": [
     "Abrir a página de um produto pelo celular",
     "Clicar em Comprar",
@@ -129,7 +146,7 @@ O relatório é um objeto JSON com formato fixo. O código **valida** o formato 
 | Campo | Valores |
 |---|---|
 | `area` | `checkout_pagamento`, `area_de_membros`, `links_creator`, `painel_produtor`, `outro` |
-| `perfil_de_quem_relatou` | `atendente`, `comprador`, `produtor`, `creator`, `interno` |
+| `perfil_do_cliente` | `comprador`, `produtor`, `creator` (também aceita `atendente` e `interno`, para relatos internos) |
 | `frequencia` | `sempre`, `as_vezes`, `uma_vez`, `nao_informado` |
 | `abrangencia` | `so_uma_pessoa`, `varios_usuarios`, `nao_informado` |
 | `gravidade_sugerida.nivel` | `critica`, `alta`, `media`, `baixa` |
@@ -205,14 +222,17 @@ flowchart LR
     "mensagem_de_erro": "pendente",
     "ambiente": "perguntando",
     "frequencia": "pendente",
-    "abrangencia": "pendente"
+    "abrangencia": "pendente",
+    "detalhe_da_area": "pendente"
   },
   "perguntas_feitas": 1,
   "limite_perguntas": 5
 }
 ```
 
-Valores possíveis no `checklist`: `coletado`, `perguntando`, `pendente`, `nao_informado`. Quando `acao` for `"concluir"`, os campos `pergunta`, `campo_alvo` e `respostas_rapidas` vêm vazios. O botão "Não sei" é sempre exibido pela tela e não precisa vir em `respostas_rapidas`.
+Valores possíveis no `checklist`: `coletado`, `perguntando`, `pendente`, `nao_informado`. O campo `detalhe_da_area` é a informação extra de cada área (forma de pagamento, curso, link etc.).
+
+Notas da implementação (Etapa 3): o `id` do relatório é gerado pelo servidor no formato `REL-XXXXXXXX` (aleatório), porque o servidor não guarda estado e não tem como numerar em sequência. O `possivel_duplicado` vem `null` quando não há bug parecido. Quando `acao` for `"concluir"`, os campos `pergunta`, `campo_alvo` e `respostas_rapidas` vêm vazios. O botão "Não sei" é sempre exibido pela tela e não precisa vir em `respostas_rapidas`.
 
 **Decisões e por quê:**
 | Decisão | Por quê |

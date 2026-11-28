@@ -61,8 +61,8 @@ Legenda: ⬜ não iniciada · 🟨 em andamento · ✅ concluída · 👀 aguard
 | 0 | Preparação: dúvidas, chave de API, repositório Git, ambiente | ✅ (faltam a chave e o GitHub, sem bloquear) | — |
 | 1 | Modelagem: fluxo, formato JSON do relatório, dados fictícios | ✅ aprovada | — |
 | 2 | Design: 1 a 3 protótipos de interface para validar | ✅ opção A escolhida (ver `docs/DESIGN.md`) | — |
-| 3 | Backend: endpoint + camada de IA (provedor real + modo demo) | ⬜ | Revisar o código |
-| 4 | Frontend: tela da entrevista | ⬜ | Revisar o código |
+| 3 | Backend: endpoint + camada de IA (provedor real + modo demo) | ✅ 3a (modo demo, rotas, testes) e 3b (Gemini, prompts, disjuntor de limite) | 👀 Revisar o código |
+| 4 | Frontend: tela da entrevista | ✅ tela do atendente funcionando com o Gemini real | 👀 Revisar o código e testar no navegador |
 | 5 | Frontend: relatório, duplicados, fila do QA | ⬜ | Revisar o código |
 | 6 | Publicação online (link para a banca) | ⬜ | Testar o link |
 | 7 | Avaliação da IA com 10 relatos vagos de teste | ⬜ | Ler os resultados |
@@ -74,7 +74,12 @@ Planejamento por dia:
 - **28/11:** etapas 5 e 6 (relatório, duplicados, fila do QA e publicação online).
 - **29/11:** etapas 7 e 8 (teste da IA, slides, ensaio) e **envio até as 20h**.
 
-Regra de corte: se atrasar, o que sai primeiro é a detecção de duplicados; depois, a fila do QA vira só uma lista simples. A entrevista e o relatório nunca saem.
+Regra de corte: se atrasar, o que sai primeiro é a fila agrupada por bug; depois, a fila do QA vira só uma lista simples. A entrevista e o relatório nunca saem.
+
+**Ajustes de 2026-11-27 (aprovados pelo candidato):**
+- **Fila do QA nunca vazia:** ela começa com alguns relatórios fictícios (rotulados), porque cada avaliador abre o link num navegador "limpo" (os relatórios ficam no `localStorage`).
+- **Publicação antecipada:** uma primeira versão vai para a Vercel na manhã de 28/11, mesmo incompleta, para descobrir problemas de hospedagem com tempo.
+- **Sem vídeo:** o edital pede slides **ou** vídeo, e o candidato não quer arriscar. A garantia contra falha do link são **prints das telas dentro dos slides**.
 
 ---
 
@@ -118,6 +123,38 @@ Regra de corte: se atrasar, o que sai primeiro é a detecção de duplicados; de
 
 - **2026-11-26:** Modelagem aprovada (incluindo as regras de gravidade). Etapa 2 concluída: escolhida a opção A (conversa com relatório ao vivo) e aprovada a tela do QA; registrado em `docs/DESIGN.md`. O contrato de `POST /api/entrevista/proxima` ganhou o campo `checklist`.
 
+- **2026-11-26:** Etapa 3a feita: backend Node.js + Express com modo demo baseado em regras, validação com Zod, adapter de IA com fallback, rotas da API e 12 testes automáticos (todos passando). Os 3 cenários da demo rodam de ponta a ponta.
+
+- **2026-11-27:** Reposicionamento aprovado: "telefone sem fio" entre cliente, atendente e QA; o atendente é o usuário principal (ver `docs/MODELAGEM.md`, seção 0). Modelo escolhido: `gemini-3.5-flash-lite` (0,9 s contra 4 a 93 s dos outros testados). Etapa 3b feita: `server/ia/prompts.js` e `server/ia/gemini.js`, script `npm run cenarios`. Os 3 cenários rodaram com o Gemini real: perguntas em cerca de 1 s, e os duplicados BUG-104 e BUG-108 encontrados. **Descoberto o limite do nível gratuito: 15 chamadas por minuto** (uma entrevista completa faz de 6 a 8). Criado o "disjuntor": num erro 429, a IA real pausa 30 s e o modo demo assume. 13 testes passando.
+
+- **2026-11-27:** Etapa 4 feita: front-end React 19 + Vite 6 (o Vite 8 exige Node 22.12+, e a máquina tem a 22.11). Tela do atendente com escolha do perfil, conversa "Pergunte ao cliente", respostas rápidas, "Cliente não sabe", checklist ao vivo, resumo com o aviso de duplicado ("este seria o 7º relato") e envio ao QA (`localStorage`). Testada no navegador com o Gemini real: entrevista do Pix completa, BUG-104 encontrado e sem erros no console. Layout para celular verificado. A aba "Fila do QA" ainda é um marcador (Etapa 5).
+
 ## 9. Próximo passo
 
-**Etapa 3 — Backend** (planejada para 27/11): criar o projeto Node.js + Express, o adapter de IA (Gemini + modo demo), a validação do JSON e as rotas da API. O modo demo permite começar antes de existir a chave do Gemini.
+1. **Candidato revisa** o código das Etapas 3 e 4 e testa a tela no próprio navegador.
+2. **Etapa 5 (28/11):** a fila do QA, com relatórios fictícios pré-carregados, agrupamento por bug e "consegui reproduzir?".
+3. **Etapa 6 (28/11, manhã):** publicação antecipada na Vercel.
+
+**Como rodar o protótipo inteiro (front e back):**
+```
+nvm use 22.11.0
+npm run dev
+```
+Depois, abrir http://localhost:5173 no navegador.
+
+**Estrutura do front-end (`src/`):** `main.jsx` (ponto de entrada) → `App.jsx` (cabeçalho e abas) → `telas/Atendimento.jsx` (a lógica da tela, com as 4 fases) → `componentes/` (`Conversa`, `Checklist`, `Resumo`). Também: `api.js` (chamadas ao backend), `armazenamento.js` (`localStorage`), `rotulos.js` (textos da tela), `marca.js` (nome do produto) e `estilos.css`.
+
+**Atenção ao limite de 15 chamadas por minuto:** não rodar `npm run cenarios` várias vezes seguidas. Na demo para a banca, cada entrevista faz de 6 a 8 chamadas, então cabem cerca de 2 entrevistas por minuto.
+
+**Como rodar o backend:**
+- O projeto exige **Node 22** (o SDK do Gemini pede isso). No terminal: `nvm use 22.11.0`.
+- `npm install` (só na primeira vez), `npm test` (testes) e `npm run server` (API em http://localhost:3001/api/saude).
+
+**Ordem sugerida de leitura do código:**
+1. `server/dominio/checklist.js`: o mapa de informações.
+2. `server/dominio/esquemas.js`: os formatos validados com Zod.
+3. `server/dominio/entrevista.js`: as regras da entrevista (limite e proteções).
+4. `server/ia/provedor.js`: o adapter com tentativa extra e fallback.
+5. `server/ia/demo.js`: o modo demo baseado em regras.
+6. `server/dominio/relatorio.js` e `server/app.js`: o relatório e as rotas.
+7. `tests/`: os testes, que documentam o comportamento esperado.
