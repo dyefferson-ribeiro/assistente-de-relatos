@@ -20,7 +20,14 @@ export function montarApp({ iaProvedor = config.iaProvedor } = {}) {
   }
 
   const ia = criarIA({ principal });
-  return criarApp({ ia, bugsAbertos: dadosBugs.bugs });
+
+  // Diagnóstico para a rota /api/saude: diz SE a configuração chegou, sem nunca mostrar a chave.
+  const configuracao = {
+    ia_pedida: iaProvedor,
+    tem_chave: Boolean(config.geminiChave),
+    tem_modelo: Boolean(config.geminiModelo),
+  };
+  return criarApp({ ia, bugsAbertos: dadosBugs.bugs, configuracao });
 }
 
 export { config };

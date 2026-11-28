@@ -64,7 +64,7 @@ Legenda: ⬜ não iniciada · 🟨 em andamento · ✅ concluída · 👀 aguard
 | 3 | Backend: endpoint + camada de IA (provedor real + modo demo) | ✅ 3a (modo demo, rotas, testes) e 3b (Gemini, prompts, disjuntor de limite) | 👀 Revisar o código |
 | 4 | Frontend: tela da entrevista | ✅ tela do atendente funcionando com o Gemini real | 👀 Revisar o código e testar no navegador |
 | 5 | Frontend: relatório, duplicados, fila do QA | ✅ fila com exemplos fictícios, agrupamento por bug e decisões do QA | 👀 Revisar o código e testar no navegador |
-| 6 | Publicação online (link para a banca) | 🟨 código pronto (`api/index.js`, `vercel.json`); falta criar as contas e publicar | Testar o link |
+| 6 | Publicação online (link para a banca) | 🟨 no ar em https://assistente-de-relatos.vercel.app, mas a IA está em modo demo (variáveis do Gemini não chegaram) | Conferir as variáveis na Vercel e fazer o Redeploy |
 | 7 | Avaliação da IA com 10 relatos vagos de teste | ⬜ | Ler os resultados |
 | 8 | Slides, pitch e ensaio | ⬜ | Aprovar |
 
@@ -133,6 +133,9 @@ Regra de corte: se atrasar, o que sai primeiro é a fila agrupada por bug; depoi
   - **Regra da contagem:** total do grupo = relatos vinculados antes (de `data/bugs-abertos.json`, que já incluem os exemplos) + relatos novos confirmados. **Limitação conhecida:** a base de bugs do servidor é fixa, então o aviso do atendente diz "7º relato" mesmo se já houver outro relato novo confirmado. Num sistema real, a contagem viria do banco de dados.
 
 - **2026-11-27:** Etapa 5 commitada (`ff19420`). Etapa 6 iniciada: `api/index.js` (o app Express como Vercel Function, sem `app.listen`) e `vercel.json` (front Vite em `dist/`, e `/api/*` reescrito para a função). Testado localmente em modo demo: `/api/saude` e a entrevista respondem. A documentação da Vercel (lida em 27/11) não cobre Vite e Express no mesmo projeto, então a reescrita de `/api/*` só será confirmada depois de publicar.
+
+- **2026-11-27:** Código publicado em https://github.com/dyefferson-ribeiro/assistente-de-relatos (público). Antes do primeiro envio, o autor dos commits foi trocado para o e-mail privado do GitHub (agora padrão global do git). O primeiro `git push` precisa ser feito no terminal do candidato (o login abre o navegador). Site publicado na Vercel: **https://assistente-de-relatos.vercel.app**. Confirmado: a página abre, a reescrita de `/api/*` funciona (saúde, entrevista e 404) e a fila mostra os exemplos sem erros no console. **Pendente:** a API respondeu com `motivo: sem_ia_configurada`, ou seja, as variáveis do Gemini não chegaram à função.
+  - **Para a Etapa 7:** no modo demo, "cliente disse que o pix não funciona" foi tratado como se já dissesse o que aconteceu (`resultado_obtido: coletado`), mas "o pix não funciona" não. Revisar a regra de relato vago em `server/ia/demo.js`.
 
 ## 9. Próximo passo
 
