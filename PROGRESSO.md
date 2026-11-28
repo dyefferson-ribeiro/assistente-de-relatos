@@ -64,8 +64,8 @@ Legenda: ⬜ não iniciada · 🟨 em andamento · ✅ concluída · 👀 aguard
 | 3 | Backend: endpoint + camada de IA (provedor real + modo demo) | ✅ 3a (modo demo, rotas, testes) e 3b (Gemini, prompts, disjuntor de limite) | 👀 Revisar o código |
 | 4 | Frontend: tela da entrevista | ✅ tela do atendente funcionando com o Gemini real | 👀 Revisar o código e testar no navegador |
 | 5 | Frontend: relatório, duplicados, fila do QA | ✅ fila com exemplos fictícios, agrupamento por bug e decisões do QA | 👀 Revisar o código e testar no navegador |
-| 6 | Publicação online (link para a banca) | 🟨 no ar em https://assistente-de-relatos.vercel.app, mas a IA está em modo demo (variáveis do Gemini não chegaram) | Conferir as variáveis na Vercel e fazer o Redeploy |
-| 7 | Avaliação da IA com 10 relatos vagos de teste | ⬜ | Ler os resultados |
+| 6 | Publicação online (link para a banca) | ✅ no ar em https://assistente-de-relatos.vercel.app com o Gemini real | 👀 Testar o link no celular e no computador |
+| 7 | Avaliação da IA com 10 relatos vagos de teste | ✅ ver `docs/AVALIACAO.md` (Gemini) e `docs/AVALIACAO-demo.md` (regras) | 👀 Ler os resultados |
 | 8 | Slides, pitch e ensaio | ⬜ | Aprovar |
 
 Planejamento por dia:
@@ -135,13 +135,17 @@ Regra de corte: se atrasar, o que sai primeiro é a fila agrupada por bug; depoi
 - **2026-11-27:** Etapa 5 commitada (`ff19420`). Etapa 6 iniciada: `api/index.js` (o app Express como Vercel Function, sem `app.listen`) e `vercel.json` (front Vite em `dist/`, e `/api/*` reescrito para a função). Testado localmente em modo demo: `/api/saude` e a entrevista respondem. A documentação da Vercel (lida em 27/11) não cobre Vite e Express no mesmo projeto, então a reescrita de `/api/*` só será confirmada depois de publicar.
 
 - **2026-11-27:** Código publicado em https://github.com/dyefferson-ribeiro/assistente-de-relatos (público). Antes do primeiro envio, o autor dos commits foi trocado para o e-mail privado do GitHub (agora padrão global do git). O primeiro `git push` precisa ser feito no terminal do candidato (o login abre o navegador). Site publicado na Vercel: **https://assistente-de-relatos.vercel.app**. Confirmado: a página abre, a reescrita de `/api/*` funciona (saúde, entrevista e 404) e a fila mostra os exemplos sem erros no console. **Pendente:** a API respondeu com `motivo: sem_ia_configurada`, ou seja, as variáveis do Gemini não chegaram à função.
-  - **Para a Etapa 7:** no modo demo, "cliente disse que o pix não funciona" foi tratado como se já dissesse o que aconteceu (`resultado_obtido: coletado`), mas "o pix não funciona" não. Revisar a regra de relato vago em `server/ia/demo.js`.
+  - ~~Suspeita de erro na regra de relato vago do modo demo~~: **alarme falso**. O `curl` do terminal do Windows enviou o "ã" corrompido. Testado com o texto correto, a regra funciona. Lição: testar a API com `node`/`fetch` (UTF-8), não com `curl` no Git Bash.
+
+- **2026-11-28:** Causa do modo demo: as variáveis nunca foram salvas no projeto da Vercel (a lista estava vazia). O candidato adicionou as 3 em Projeto → Environment Variables. Correção enviada (`207c169`): `config.js` limpa espaços e aspas das variáveis, e `/api/saude` mostra `configuracao: {ia_pedida, tem_chave, tem_modelo}` sem expor a chave. O envio ao GitHub disparou a publicação automática. Confirmado no site: `provedor: gemini`, `modo: real`, e a primeira pergunta da entrevista respondeu em 1,1 s. **Etapa 6 concluída.**
+
+- **2026-11-28:** Etapa 7 feita: `scripts/avaliacao/casos.js` (10 relatos vagos com gabarito, incluindo 2 armadilhas: cartão recusado sem duplicado e tentativa de manipulação) e `scripts/avaliar-ia.js` (`npm run avaliar` ou `npm run avaliar -- demo`), que espera 4,5 s entre chamadas para respeitar o limite. Resultados na seção 7. Nenhuma correção de código foi necessária.
 
 ## 9. Próximo passo
 
 1. **Candidato revisa** o código das Etapas 3, 4 e 5 e testa as duas telas no próprio navegador (incluindo uma entrevista enviada e depois confirmada na fila).
-2. **Etapa 6 (28/11, manhã):** publicação na Vercel. Precisa: conta no GitHub, `api/index.js` exportando o app Express e as variáveis do Gemini configuradas na Vercel. Confirmar com o candidato antes de publicar.
-3. **Etapa 7:** avaliação da IA com 10 relatos vagos (cuidado com o limite de 15 chamadas por minuto).
+2. **Etapa 6 concluída:** https://assistente-de-relatos.vercel.app (código em https://github.com/dyefferson-ribeiro/assistente-de-relatos). Cada envio ao GitHub publica sozinho.
+3. **Etapa 8 (29/11):** slides (até 12, com o pitch primeiro), prints das telas, números da avaliação e ensaio. Pendências do candidato: nome do produto e a história real para o pitch.
 
 **Como rodar o protótipo inteiro (front e back):**
 ```
