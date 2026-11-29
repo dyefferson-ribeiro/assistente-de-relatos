@@ -66,7 +66,7 @@ Legenda: ⬜ não iniciada · 🟨 em andamento · ✅ concluída · 👀 aguard
 | 5 | Frontend: relatório, duplicados, fila do QA | ✅ fila com exemplos fictícios, agrupamento por bug e decisões do QA | 👀 Revisar o código e testar no navegador |
 | 6 | Publicação online (link para a banca) | ✅ no ar em https://assistente-de-relatos.vercel.app com o Gemini real | 👀 Testar o link no celular e no computador |
 | 7 | Avaliação da IA com 10 relatos vagos de teste | ✅ ver `docs/AVALIACAO.md` (Gemini) e `docs/AVALIACAO-demo.md` (regras) | 👀 Ler os resultados |
-| 8 | Slides, pitch e ensaio | ⬜ | Aprovar |
+| 8 | Slides, pitch e ensaio | ✅ 12 slides entregues em 29/11 (arquivos em `docs/slides/`) | — |
 
 Planejamento por dia:
 - **26/11:** etapas 0, 1 e 2 (dúvidas, modelagem, protótipos de tela).
@@ -89,7 +89,7 @@ Regra de corte: se atrasar, o que sai primeiro é a fila agrupada por bug; depoi
 - [x] Escolher o provedor de IA → Gemini (nível gratuito).
 - [ ] Criar a chave de API em aistudio.google.com (o candidato faz isso; ver a seção 6).
 - [x] Nome do produto → **BugBrief**, com o slogan "Do 'não funciona' ao passo a passo" (escolhido em 29/11; nome e slogan ficam em `src/marca.js`).
-- [ ] História real para o pitch: algum cliente (Vivo ou freelance) já relatou um problema de forma vaga?
+- [x] Pitch pessoal → escrito e aprovado em 29/11 (slide 1).
 - [x] Formato da entrega → slides.
 - [x] Repositório Git separado → criado (ainda sem nenhum commit).
 - [ ] Conta no GitHub: confirmar até a Etapa 6.
@@ -143,11 +143,13 @@ Regra de corte: se atrasar, o que sai primeiro é a fila agrupada por bug; depoi
 
 - **2026-11-29:** Nome escolhido: **BugBrief** (inglês, sério, com foco no bug), com o slogan "Do 'não funciona' ao passo a passo". Trocado em `src/marca.js` e no título da página. O repositório e o link da Vercel continuam como `assistente-de-relatos`.
 
+- **2026-11-29:** Etapa 8: apresentação de 12 slides criada (paleta do edital: creme #F4F7EE, azul-marinho #17325A, verde-limão #A3EF14; fonte Montserrat; sem logo da YouShop). Prints tirados do site publicado em alta resolução. Cópia dos arquivos em `docs/slides/`.
+
 ## 9. Próximo passo
 
 1. **Candidato revisa** o código das Etapas 3, 4 e 5 e testa as duas telas no próprio navegador (incluindo uma entrevista enviada e depois confirmada na fila).
 2. **Etapa 6 concluída:** https://assistente-de-relatos.vercel.app (código em https://github.com/dyefferson-ribeiro/assistente-de-relatos). Cada envio ao GitHub publica sozinho.
-3. **Etapa 8 (29/11):** slides (até 12, com o pitch primeiro), prints das telas, números da avaliação e ensaio. Pendência do candidato: a história real para o pitch.
+3. **Etapa 8 (29/11):** slides (até 12, com o pitch primeiro), prints das telas, números da avaliação e ensaio.
 
 **Como rodar o protótipo inteiro (front e back):**
 ```
