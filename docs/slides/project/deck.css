@@ -1,0 +1,59 @@
+:root {
+  --marinho: #17325A;
+  --marinho-2: #22426F;
+  --creme: #F4F7EE;
+  --creme-2: #FBFCF8;
+  --limao: #A3EF14;
+  --verde-escuro: #3D6B00;
+  --texto: #2E3B52;
+  --texto-claro: #D6DEEA;
+}
+
+body { font-family: 'Montserrat', Arial, sans-serif; }
+
+section {
+  background: var(--creme);
+  color: var(--texto);
+  padding: 128px 128px 160px;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  counter-increment: page;
+}
+section.escuro { background: var(--marinho); color: var(--texto-claro); }
+
+.olho { font-size: 24px; font-weight: 700; letter-spacing: 3px; color: var(--verde-escuro); margin: 0; }
+.escuro .olho { color: var(--limao); }
+
+h1 { font-size: 96px; font-weight: 800; color: var(--creme); margin: 0; line-height: 1.05; }
+h2 { font-size: 60px; font-weight: 800; color: var(--marinho); margin: 0; line-height: 1.12; }
+.escuro h2 { color: var(--creme); }
+h3 { font-size: 38px; font-weight: 700; color: var(--marinho); margin: 0; line-height: 1.2; }
+.escuro h3 { color: var(--creme); }
+
+p { font-size: 31px; line-height: 1.45; margin: 0; }
+.destaque { color: var(--limao); font-weight: 700; }
+.nota { font-size: 24px; color: #5B6B84; }
+.escuro .nota { color: #A9B8CF; }
+
+.linha { display: flex; gap: 28px; }
+.grade2 { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+.grade4 { display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: 24px; }
+
+.cartao { background: var(--creme-2); border-radius: 16px; padding: 36px; display: flex; flex-direction: column; gap: 12px; flex: 1; }
+.escuro .cartao { background: var(--marinho-2); }
+.cartao .rotulo { font-size: 24px; font-weight: 700; letter-spacing: 2px; color: var(--verde-escuro); }
+.escuro .cartao .rotulo { color: var(--limao); }
+
+.numero { font-size: 88px; font-weight: 800; color: var(--limao); line-height: 1; }
+.cartao .legenda { font-size: 29px; color: var(--texto-claro); line-height: 1.35; }
+
+.print { border-radius: 12px; object-fit: contain; background: #FFFFFF; }
+
+.rodape { position: absolute; left: 128px; bottom: 64px; width: 1664px; display: flex; justify-content: space-between; }
+.rodape p { font-size: 24px; color: #7A879C; }
+.escuro .rodape p { color: #8FA3C1; }
+.rodape .pagina::after { content: counter(page); }
+
+.chegada { animation: subir 600ms ease-out both; }
+@keyframes subir { from { opacity: 0; transform: translateY(24px); } }

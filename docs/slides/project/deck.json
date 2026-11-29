@@ -1,0 +1,18 @@
+{
+  "v": 5,
+  "createdOnFiles": { "v": 1, "at": "2026-11-29T12:40:00Z" },
+  "lists": "css",
+  "format": { "v": 1, "shared": ["project/deck.css"] },
+  "title": "BugBrief · Desafio de Inovação YouShop 2027",
+  "order": ["pitch", "problema", "porque-eu", "como-cheguei", "por-que-importa", "solucao", "demo-atendente", "demo-qa", "por-dentro", "descartadas", "resultados", "limites"],
+  "sections": {
+    "s1": { "description": "Quem sou e por que este problema", "start": "pitch" },
+    "s2": { "description": "O problema, como cheguei a ele e por que importa", "start": "problema" },
+    "s3": { "description": "A solução BugBrief e o protótipo", "start": "solucao" },
+    "s4": { "description": "Ideias descartadas, resultados e limites", "start": "descartadas" }
+  },
+  "faces": {
+    "montserrat": { "family": "Montserrat", "href": "https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" }
+  },
+  "designSystems": []
+}
