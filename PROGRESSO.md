@@ -88,7 +88,7 @@ Regra de corte: se atrasar, o que sai primeiro é a fila agrupada por bug; depoi
 - [x] Prazo final: 29/11/2026 às 23h59.
 - [x] Escolher o provedor de IA → Gemini (nível gratuito).
 - [ ] Criar a chave de API em aistudio.google.com (o candidato faz isso; ver a seção 6).
-- [ ] Escolher o nome do projeto.
+- [x] Nome do produto → **BugBrief**, com o slogan "Do 'não funciona' ao passo a passo" (escolhido em 29/11; nome e slogan ficam em `src/marca.js`).
 - [ ] História real para o pitch: algum cliente (Vivo ou freelance) já relatou um problema de forma vaga?
 - [x] Formato da entrega → slides.
 - [x] Repositório Git separado → criado (ainda sem nenhum commit).
@@ -141,11 +141,13 @@ Regra de corte: se atrasar, o que sai primeiro é a fila agrupada por bug; depoi
 
 - **2026-11-28:** Etapa 7 feita: `scripts/avaliacao/casos.js` (10 relatos vagos com gabarito, incluindo 2 armadilhas: cartão recusado sem duplicado e tentativa de manipulação) e `scripts/avaliar-ia.js` (`npm run avaliar` ou `npm run avaliar -- demo`), que espera 4,5 s entre chamadas para respeitar o limite. Resultados na seção 7. Nenhuma correção de código foi necessária.
 
+- **2026-11-29:** Nome escolhido: **BugBrief** (inglês, sério, com foco no bug), com o slogan "Do 'não funciona' ao passo a passo". Trocado em `src/marca.js` e no título da página. O repositório e o link da Vercel continuam como `assistente-de-relatos`.
+
 ## 9. Próximo passo
 
 1. **Candidato revisa** o código das Etapas 3, 4 e 5 e testa as duas telas no próprio navegador (incluindo uma entrevista enviada e depois confirmada na fila).
 2. **Etapa 6 concluída:** https://assistente-de-relatos.vercel.app (código em https://github.com/dyefferson-ribeiro/assistente-de-relatos). Cada envio ao GitHub publica sozinho.
-3. **Etapa 8 (29/11):** slides (até 12, com o pitch primeiro), prints das telas, números da avaliação e ensaio. Pendências do candidato: nome do produto e a história real para o pitch.
+3. **Etapa 8 (29/11):** slides (até 12, com o pitch primeiro), prints das telas, números da avaliação e ensaio. Pendência do candidato: a história real para o pitch.
 
 **Como rodar o protótipo inteiro (front e back):**
 ```

@@ -1,2 +1,3 @@
-// Nome do produto num lugar só: quando o nome final for escolhido, basta mudar aqui.
-export const NOME_PRODUTO = 'Assistente de relatos';
+// Nome e slogan do produto num lugar só (fonte única da verdade).
+export const NOME_PRODUTO = 'BugBrief';
+export const SLOGAN = 'Do “não funciona” ao passo a passo';

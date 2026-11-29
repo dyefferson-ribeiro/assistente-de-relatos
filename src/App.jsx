@@ -1,7 +1,7 @@
 // Estrutura geral: cabeçalho, navegação entre as duas telas e o aviso de dados fictícios.
 import { useState } from 'react';
 import { Headset, ListChecks } from 'lucide-react';
-import { NOME_PRODUTO } from './marca.js';
+import { NOME_PRODUTO, SLOGAN } from './marca.js';
 import { Atendimento } from './telas/Atendimento.jsx';
 import { FilaQA } from './telas/FilaQA.jsx';
 
@@ -20,7 +20,7 @@ export default function App() {
       <header className="cabecalho">
         <div>
           <p className="marca">{NOME_PRODUTO}</p>
-          <p className="nota">Protótipo · Desafio de Inovação YouShop 2027</p>
+          <p className="nota">{SLOGAN} · Protótipo para o Desafio de Inovação YouShop 2027</p>
         </div>
         <nav className="abas" aria-label="Telas">
           <button
